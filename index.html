@@ -1,64 +1,739 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - AITool4You</title>
+    <title>Roblox Pulse Automation Blueprint</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; color: #333; line-height: 1.6; }
-        h1 { color: #1a1a2e; border-bottom: 2px solid #e94560; padding-bottom: 10px; }
-        h2 { color: #1a1a2e; margin-top: 30px; }
-        .date { color: #666; font-size: 0.9em; }
-        .company { font-weight: bold; }
+        :root {
+            --bg: #0b1020;
+            --panel: #121933;
+            --panel-soft: #1a2344;
+            --text: #e7ecff;
+            --muted: #a8b2d1;
+            --accent: #6ee7ff;
+            --accent-2: #7c3aed;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #fb7185;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background:
+                radial-gradient(circle at top, rgba(124, 58, 237, 0.22), transparent 35%),
+                radial-gradient(circle at right, rgba(110, 231, 255, 0.14), transparent 25%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px 80px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(18, 25, 51, 0.96), rgba(26, 35, 68, 0.9));
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -80px -120px auto;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(110, 231, 255, 0.25), transparent 65%);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(110, 231, 255, 0.08);
+            border: 1px solid rgba(110, 231, 255, 0.18);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        h1 {
+            margin-top: 18px;
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            max-width: 850px;
+        }
+
+        .hero p {
+            max-width: 820px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin: 18px 0 0;
+        }
+
+        .hero-grid,
+        .card-grid,
+        .mini-grid,
+        .workflow-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .hero-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            margin-top: 26px;
+        }
+
+        .stat,
+        .card,
+        .workflow,
+        .prompt,
+        .step,
+        .checklist,
+        .danger-box,
+        .info-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .section {
+            margin-top: 28px;
+            background: rgba(18, 25, 51, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-header p,
+        .muted { color: var(--muted); }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, var(--accent-2), #2563eb);
+        }
+
+        .card h3,
+        .workflow h3,
+        .prompt h3,
+        .step h3 { margin-bottom: 10px; }
+
+        ul, ol { margin: 10px 0 0 20px; padding: 0; }
+        li + li { margin-top: 8px; }
+
+        .card-grid {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .mini-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .workflow-grid {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .workflow {
+            padding: 24px;
+            position: relative;
+        }
+
+        .workflow-number {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+            margin-bottom: 14px;
+        }
+
+        .code-block,
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(6, 10, 22, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        table th,
+        table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table tr:last-child td { border-bottom: none; }
+        table th { color: white; background: rgba(255, 255, 255, 0.04); }
+
+        .prompt pre,
+        .code-block pre {
+            margin: 0;
+            padding: 18px;
+            white-space: pre-wrap;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.95rem;
+            color: #dbe7ff;
+        }
+
+        .danger-box {
+            border-color: rgba(251, 113, 133, 0.4);
+            background: rgba(251, 113, 133, 0.08);
+        }
+
+        .info-box {
+            border-color: rgba(110, 231, 255, 0.24);
+            background: rgba(110, 231, 255, 0.06);
+        }
+
+        .checklist strong,
+        .danger-box strong,
+        .info-box strong {
+            display: block;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            padding: 18px 20px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 720px) {
+            .hero,
+            .section {
+                padding: 22px;
+                border-radius: 22px;
+            }
+
+            h1 { font-size: 2.2rem; }
+            table th,
+            table td { padding: 12px; }
+        }
     </style>
 </head>
 <body>
-    <h1>Privacy Policy</h1>
-    <p class="company">AITool4You</p>
-    <p class="date">Last updated: March 15, 2026</p>
+    <main class="page">
+        <section class="hero">
+            <span class="eyebrow">Roblox Pulse • Shorts Automation System</span>
+            <h1>General-Audience YouTube Automation Blueprint for Roblox</h1>
+            <p>
+                This single-page build turns your provided strategy into a clean operating blueprint for a
+                Shorts-first Roblox channel positioned for teens and general gaming audiences. It keeps the
+                workflow modular, avoids child-directed packaging, and gives you a practical path from raw topic
+                intake to analytics-driven variants.
+            </p>
+            <div class="hero-grid">
+                <div class="stat">
+                    <strong>6</strong>
+                    Separate n8n workflows for cleaner debugging and reruns.
+                </div>
+                <div class="stat">
+                    <strong>25</strong>
+                    Queue columns in a single Google Sheet tab named <code>queue</code>.
+                </div>
+                <div class="stat">
+                    <strong>6/day</strong>
+                    Default Shorts volume once the 3-video dry run is stable.
+                </div>
+                <div class="stat">
+                    <strong>25–40s</strong>
+                    Default runtime for every Short using one Creatomate template.
+                </div>
+            </div>
+        </section>
 
-    <h2>1. Introduction</h2>
-    <p><span class="company">AITool4You</span> ("we", "our", "us") operates digital content automation services. This Privacy Policy explains how we collect, use, and protect information when you interact with our services, including integrations with third-party platforms such as Pinterest, YouTube, and Google Drive.</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Positioning</span>
+                    <h2>Channel concept and content guardrails</h2>
+                </div>
+                <p>Fast Roblox updates, myths, scams, economy, features, and ranked discoveries.</p>
+            </div>
+            <div class="mini-grid">
+                <div class="card">
+                    <h3>Working concept</h3>
+                    <p><strong>Roblox Pulse</strong> — a fast, direct, gaming-news style Shorts channel.</p>
+                    <div class="tag-row">
+                        <span class="tag">Updates in 30 Seconds</span>
+                        <span class="tag">Scams / Myths / Mistakes</span>
+                        <span class="tag">Best Games This Week</span>
+                        <span class="tag">Features / Economy / Creator Stories</span>
+                    </div>
+                </div>
+                <div class="danger-box">
+                    <strong>Audience safety guardrails</strong>
+                    <ul>
+                        <li>Do not target children while setting the channel as not made for kids.</li>
+                        <li>Keep titles, thumbnails, language, visuals, and CTAs aimed at general gaming audiences.</li>
+                        <li>Avoid toy-like, nursery-style, roleplay-heavy, or babyish framing.</li>
+                        <li>If a video is synthetic or materially altered, enable the proper upload disclosure.</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <strong>Allowed format types</strong>
+                    <ul>
+                        <li>Update explainer.</li>
+                        <li>Myth, scam, or mistake breakdown.</li>
+                        <li>Ranking or discovery format.</li>
+                        <li>Feature, economy, or creator insight.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <h2>2. Information We Collect</h2>
-    <p>We may collect the following types of information:</p>
-    <p><strong>Account Information:</strong> When you connect third-party accounts (e.g., Pinterest, YouTube), we access only the permissions you explicitly grant, such as the ability to create pins or upload videos on your behalf.</p>
-    <p><strong>Content Data:</strong> We process video files, audio transcriptions, and metadata solely for the purpose of automating content publishing workflows you have configured.</p>
-    <p><strong>Usage Data:</strong> We may collect basic analytics about how our automation workflows perform, including execution logs and error reports.</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Stack</span>
+                    <h2>Core automation stack</h2>
+                </div>
+                <p>Use modular tools so each stage can fail and recover independently.</p>
+            </div>
+            <div class="card-grid">
+                <div class="card"><h3>n8n</h3><p>Orchestration, scheduling, routing, validation, and retries.</p></div>
+                <div class="card"><h3>Google Sheets</h3><p>Lightweight database for queue state, content fields, and analytics feedback.</p></div>
+                <div class="card"><h3>LLM</h3><p>Topic scoring, script generation, metadata generation, and winner variants.</p></div>
+                <div class="card"><h3>Creatomate</h3><p>Single template rendering engine for repeatable Shorts output.</p></div>
+                <div class="card"><h3>YouTube Data API</h3><p>Uploads, scheduling, metadata updates, and playlist assignment.</p></div>
+                <div class="card"><h3>Optional add-ons</h3><p>HeyGen for select avatar explainers and Drive for asset drops, logs, and archives.</p></div>
+            </div>
+        </section>
 
-    <h2>3. How We Use Information</h2>
-    <p>We use collected information exclusively to:</p>
-    <p>- Automate content publishing to platforms you have authorized<br>
-    - Generate AI-powered descriptions and metadata for your content<br>
-    - Improve the reliability and performance of our automation services<br>
-    - Communicate with you about service updates or issues</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Database</span>
+                    <h2>Google Sheet schema</h2>
+                </div>
+                <p>Create one sheet named <code>queue</code> inside a file such as <code>roblox-auto</code>.</p>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Column</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>id</td><td>Deterministic topic identifier for dedupe and logging.</td></tr>
+                    <tr><td>2</td><td>source_url</td><td>Origin URL or manual intake marker.</td></tr>
+                    <tr><td>3</td><td>source_type</td><td>Newsroom, manual feed, RSS, scrape, or similar source label.</td></tr>
+                    <tr><td>4</td><td>topic_raw</td><td>Original topic idea before editorial cleanup.</td></tr>
+                    <tr><td>5</td><td>pillar</td><td>Assigned content pillar for packaging and playlist logic.</td></tr>
+                    <tr><td>6</td><td>audience_risk</td><td>High/medium/low risk signal for child-directed or unsafe framing.</td></tr>
+                    <tr><td>7</td><td>selected</td><td>Pipeline state such as pending, yes, no, or rejected.</td></tr>
+                    <tr><td>8</td><td>hook</td><td>First-line attention grabber for Shorts retention.</td></tr>
+                    <tr><td>9</td><td>script</td><td>Final short spoken script.</td></tr>
+                    <tr><td>10</td><td>title</td><td>YouTube title under the target character limit.</td></tr>
+                    <tr><td>11</td><td>description</td><td>Short description with context and disclosure support.</td></tr>
+                    <tr><td>12</td><td>hashtags</td><td>Three compact tags used during upload.</td></tr>
+                    <tr><td>13</td><td>visual_keywords</td><td>Asset lookup terms for backgrounds and b-roll.</td></tr>
+                    <tr><td>14</td><td>tts_text</td><td>Speech-ready line version of the script.</td></tr>
+                    <tr><td>15</td><td>render_status</td><td>not_started, done, or failed render state.</td></tr>
+                    <tr><td>16</td><td>render_url</td><td>Final render location for upload.</td></tr>
+                    <tr><td>17</td><td>upload_status</td><td>not_started, scheduled, or failed upload state.</td></tr>
+                    <tr><td>18</td><td>youtube_url</td><td>Published or scheduled Shorts URL.</td></tr>
+                    <tr><td>19</td><td>publish_time</td><td>ISO datetime assigned by the upload workflow.</td></tr>
+                    <tr><td>20</td><td>views_24h</td><td>First-window performance metric.</td></tr>
+                    <tr><td>21</td><td>avg_pct_viewed</td><td>Average percentage viewed metric for retention quality.</td></tr>
+                    <tr><td>22</td><td>stayed_to_watch</td><td>Viewer stickiness metric.</td></tr>
+                    <tr><td>23</td><td>subs_gained</td><td>Subscriber conversion signal.</td></tr>
+                    <tr><td>24</td><td>winner_flag</td><td>Winner or non-winner classification after review.</td></tr>
+                    <tr><td>25</td><td>notes</td><td>Human-readable pipeline notes, failures, or reasons.</td></tr>
+                </tbody>
+            </table>
+        </section>
 
-    <h2>4. Data Sharing</h2>
-    <p><span class="company">AITool4You</span> does not sell, rent, or share your personal data with third parties for marketing purposes. We only share data with:</p>
-    <p>- <strong>Platform APIs</strong> (Pinterest, YouTube, Google) as necessary to perform the automation tasks you have configured<br>
-    - <strong>AI Service Providers</strong> (OpenAI) for content generation and audio transcription, subject to their respective privacy policies<br>
-    - <strong>Legal Requirements</strong> when required by law or to protect our rights</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Workflows</span>
+                    <h2>Six-workflow n8n architecture</h2>
+                </div>
+                <p>Separate workflows keep failures local and let you rerun only the broken stage.</p>
+            </div>
+            <div class="workflow-grid">
+                <article class="workflow">
+                    <div class="workflow-number">01</div>
+                    <h3>RP-01-Intake</h3>
+                    <p class="muted">Daily topic ingestion at 07:00.</p>
+                    <ul>
+                        <li>Set source list with Roblox Newsroom, manual feed, and optional RSS/scraped summaries.</li>
+                        <li>Fetch each source one at a time with <code>Split In Batches</code>.</li>
+                        <li>Normalize topics in a code node and generate deterministic IDs.</li>
+                        <li>Lookup existing IDs in Sheets and append only new rows.</li>
+                    </ul>
+                </article>
+                <article class="workflow">
+                    <div class="workflow-number">02</div>
+                    <h3>RP-02-Score-Topics</h3>
+                    <p class="muted">Editorial scoring at 07:20.</p>
+                    <ul>
+                        <li>Read rows where <code>selected = pending</code>.</li>
+                        <li>Send topic, source type, and summary to the LLM.</li>
+                        <li>Return structured JSON: score, pillar, audience risk, and short angle.</li>
+                        <li>Reject high-risk rows, park low scores, and mark qualified rows <code>yes</code>.</li>
+                    </ul>
+                </article>
+                <article class="workflow">
+                    <div class="workflow-number">03</div>
+                    <h3>RP-03-Generate-Scripts</h3>
+                    <p class="muted">Daily script package generation at 07:35.</p>
+                    <ul>
+                        <li>Read selected rows where <code>script</code> is empty.</li>
+                        <li>Cap output at six rows per day.</li>
+                        <li>Generate hook, script, title, description, hashtags, visuals, and TTS text.</li>
+                        <li>Validate for length, completeness, and non-child-directed language before saving.</li>
+                    </ul>
+                </article>
+                <article class="workflow">
+                    <div class="workflow-number">04</div>
+                    <h3>RP-04-Render-Shorts</h3>
+                    <p class="muted">Automated audio and video render at 07:50.</p>
+                    <ul>
+                        <li>Create TTS audio from <code>tts_text</code>.</li>
+                        <li>Resolve a background asset from <code>visual_keywords</code> or pillar fallback.</li>
+                        <li>Post the payload to Creatomate with one reusable vertical template.</li>
+                        <li>Poll until completion and save the final <code>render_url</code>.</li>
+                    </ul>
+                </article>
+                <article class="workflow">
+                    <div class="workflow-number">05</div>
+                    <h3>RP-05-Upload-YouTube</h3>
+                    <p class="muted">Scheduling and upload at 08:10.</p>
+                    <ul>
+                        <li>Read rows where render is done but upload is not started.</li>
+                        <li>Assign publish slots evenly across the day.</li>
+                        <li>Upload the rendered file with title, description, hashtags, playlist, and audience settings.</li>
+                        <li>Store the YouTube URL and scheduled publish time back in Sheets.</li>
+                    </ul>
+                </article>
+                <article class="workflow">
+                    <div class="workflow-number">06</div>
+                    <h3>RP-06-Analytics-Loop</h3>
+                    <p class="muted">Daily winner detection at 23:00.</p>
+                    <ul>
+                        <li>Read videos published more than 24 hours ago without a winner decision.</li>
+                        <li>Pull views, average percent viewed, stayed-to-watch, and subscriber gains.</li>
+                        <li>Compare against rolling channel benchmarks to label winner, average, or dead.</li>
+                        <li>Generate three hook/opening/payoff variants for winners and append them as new rows.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-    <h2>5. Data Security</h2>
-    <p>We implement appropriate technical and organizational measures to protect your data, including encrypted API connections and secure credential storage through n8n cloud infrastructure.</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Prompts</span>
+                    <h2>Prompt pack for scoring, scripting, and variants</h2>
+                </div>
+                <p>Keep outputs in strict JSON so code nodes can validate and route them safely.</p>
+            </div>
+            <div class="mini-grid">
+                <div class="prompt">
+                    <h3>Prompt 1 — Topic scoring</h3>
+                    <div class="code-block"><pre>You are an editor for a Roblox YouTube Shorts channel aimed at a general gaming audience, not children.
+Score this topic from 1 to 10 for viral potential.
+Reject topics that feel child-directed.
+Return JSON with:
+- score
+- pillar
+- audience_risk
+- why_it_works
+- why_it_fails
+- short_angle</pre></div>
+                </div>
+                <div class="prompt">
+                    <h3>Prompt 2 — Script generation</h3>
+                    <div class="code-block"><pre>Write a YouTube Short script for a Roblox general-audience gaming channel.
+Rules:
+- 25 to 40 seconds
+- first line must be a hard hook
+- simple spoken English
+- no child-directed tone
+- 4 to 6 short spoken lines
+- end with a soft follow CTA
+Return:
+- hook
+- script
+- title under 55 characters
+- description under 160 characters
+- 3 hashtags
+- 5 visual keywords</pre></div>
+                </div>
+                <div class="prompt">
+                    <h3>Prompt 3 — Variant generator</h3>
+                    <div class="code-block"><pre>Create 3 alternate versions of this Short.
+Change only the hook, opening sentence, and final payoff.
+Keep the topic identical.
+Tone: gaming-news, direct, fast.</pre></div>
+                </div>
+            </div>
+        </section>
 
-    <h2>6. Your Rights</h2>
-    <p>You have the right to:</p>
-    <p>- Access the data we hold about you<br>
-    - Request deletion of your data<br>
-    - Revoke third-party platform access at any time<br>
-    - Opt out of our services entirely</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Rendering</span>
+                    <h2>Creatomate template and format rules</h2>
+                </div>
+                <p>Version one should use a single template to reduce complexity and failure points.</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Template spec</h3>
+                    <ul>
+                        <li>1080 × 1920 vertical format.</li>
+                        <li>25–40 seconds by default.</li>
+                        <li>Bold hook at the start and subtitles always on.</li>
+                        <li>Single b-roll or image background with light motion only.</li>
+                        <li>End frame CTA: <em>Follow for fast Roblox updates</em>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Template variables</h3>
+                    <ul>
+                        <li><code>headline</code></li>
+                        <li><code>script_lines</code></li>
+                        <li><code>voiceover_url</code></li>
+                        <li><code>background_asset_url</code></li>
+                        <li><code>progress_color</code></li>
+                        <li><code>cta_text</code></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Avoid visual drift</h3>
+                    <ul>
+                        <li>No flashy children-style graphics.</li>
+                        <li>No exaggerated babyish titles or thumbnails.</li>
+                        <li>No roleplay-leaning or toy-style packaging.</li>
+                        <li>Keep the motion style clean, minimal, and editorial.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <h2>7. Third-Party Services</h2>
-    <p>Our service integrates with third-party platforms. Each platform has its own privacy policy:</p>
-    <p>- Pinterest: <a href="https://policy.pinterest.com/privacy-policy">pinterest.com/privacy-policy</a><br>
-    - YouTube/Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a><br>
-    - OpenAI: <a href="https://openai.com/privacy">openai.com/privacy</a></p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Operations</span>
+                    <h2>Build order and dry-run process</h2>
+                </div>
+                <p>Start lean, verify one stage at a time, then scale only after the upload chain is stable.</p>
+            </div>
+            <div class="card-grid">
+                <div class="step">
+                    <h3>End-to-end setup order</h3>
+                    <ol>
+                        <li>Create the YouTube channel and enable 2FA.</li>
+                        <li>Create the Google Sheet and <code>queue</code> tab.</li>
+                        <li>Connect Sheets in n8n.</li>
+                        <li>Connect the LLM and require strict JSON.</li>
+                        <li>Build RP-01 through RP-03.</li>
+                        <li>Connect TTS and create the Creatomate template.</li>
+                        <li>Build RP-04 and test one render.</li>
+                        <li>Connect YouTube API and test one private Short.</li>
+                        <li>Build RP-05 and RP-06.</li>
+                        <li>Add the error-handler workflow.</li>
+                    </ol>
+                </div>
+                <div class="checklist">
+                    <strong>MVP launch version</strong>
+                    <ul>
+                        <li>Intake.</li>
+                        <li>Scoring.</li>
+                        <li>Script generation.</li>
+                        <li>Render.</li>
+                        <li>Upload.</li>
+                    </ul>
+                    <p class="muted">Add analytics-loop only after uploads are reliably stable.</p>
+                </div>
+                <div class="checklist">
+                    <strong>Critical dry-run checks</strong>
+                    <ul>
+                        <li>No empty fields in Sheet rows.</li>
+                        <li>Render finishes without manual intervention.</li>
+                        <li>YouTube upload succeeds with correct metadata.</li>
+                        <li>Scheduling, playlist mapping, and logs all write back properly.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <h2>8. Changes to This Policy</h2>
-    <p><span class="company">AITool4You</span> reserves the right to update this Privacy Policy at any time. Changes will be reflected on this page with an updated revision date.</p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Analytics</span>
+                    <h2>KPI logic, winner thresholds, and failure conditions</h2>
+                </div>
+                <p>Use the first review window to decide what deserves variants and what needs manual review.</p>
+            </div>
+            <div class="mini-grid">
+                <div class="info-box">
+                    <strong>Mark a video as a winner when at least two are true</strong>
+                    <ul>
+                        <li>Strong 24-hour views versus channel average.</li>
+                        <li>Above-average stayed-to-watch.</li>
+                        <li>Above-average average percentage viewed.</li>
+                        <li>Positive subscriber conversion.</li>
+                    </ul>
+                </div>
+                <div class="danger-box">
+                    <strong>Stop or review manually if</strong>
+                    <ul>
+                        <li>Videos start reading as child-directed.</li>
+                        <li>Scripts become repetitive.</li>
+                        <li>Five or more uploads in a row decline materially.</li>
+                        <li>Titles become vague or generic.</li>
+                        <li>Avatar-led videos reduce retention.</li>
+                    </ul>
+                </div>
+                <div class="checklist">
+                    <strong>Daily output mix</strong>
+                    <ul>
+                        <li>2 updates.</li>
+                        <li>2 myth/scam videos.</li>
+                        <li>1 ranking/discovery.</li>
+                        <li>1 feature, economy, or creator story.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <h2>9. Contact</h2>
-    <p>For privacy-related inquiries, please contact <span class="company">AITool4You</span> at: <a href="mailto:cavallinmatteo33@gmail.com">cavallinmatteo33@gmail.com</a></p>
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <span class="pill">Reference</span>
+                    <h2>First 15 video angles and supporting structure</h2>
+                </div>
+                <p>Use these as seed ideas while the intake workflow is still being tuned.</p>
+            </div>
+            <div class="mini-grid">
+                <div class="card">
+                    <h3>Starter angles</h3>
+                    <ol>
+                        <li>Roblox update nobody noticed.</li>
+                        <li>Roblox scam players still fall for.</li>
+                        <li>Best Roblox horror game this week.</li>
+                        <li>Roblox myth that is completely false.</li>
+                        <li>This Roblox feature is actually useful now.</li>
+                        <li>Why this Roblox update matters.</li>
+                        <li>Best obby this week for real players.</li>
+                        <li>The fastest way creators use this Roblox tool.</li>
+                        <li>One Roblox mistake wasting your time.</li>
+                        <li>This new Roblox feature changes building.</li>
+                        <li>Roblox economy trick most players ignore.</li>
+                        <li>The weirdest Roblox myth still spreading.</li>
+                        <li>3 Roblox updates in 30 seconds.</li>
+                        <li>This Roblox experience is blowing up right now.</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h3>Drive structure</h3>
+                    <ul>
+                        <li><code>/roblox-auto/input</code></li>
+                        <li><code>/roblox-auto/rendered</code></li>
+                        <li><code>/roblox-auto/uploaded</code></li>
+                        <li><code>/roblox-auto/archive</code></li>
+                        <li><code>/roblox-auto/logs</code></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>HeyGen policy</h3>
+                    <ul>
+                        <li>Use only for recurring update explainers, bridge videos, or comparison tests.</li>
+                        <li>Do not let avatar videos become 100% of output.</li>
+                        <li>Track retention separately so synthetic host content earns its place.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <p class="footer-note">
+            This blueprint is optimized for a near zero-touch Roblox Shorts pipeline: discover winners, generate repeatable packaging,
+            and scale only the formats that prove themselves in analytics.
+        </p>
+    </main>
 </body>
 </html>
